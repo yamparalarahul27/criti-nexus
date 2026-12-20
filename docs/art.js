@@ -1,4 +1,4 @@
-import { icon } from './icons.js?v=7143d85'
+import { icon } from './icons.js?v=nexus2'
 // Small vector screens drawn specifically for this catalogue. No user content enters the markup.
 const repeat = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('')
 const rect = (x, y, w, h, r, c) =>

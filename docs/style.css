@@ -132,7 +132,11 @@ header {
   font-weight: 650;
 }
 .brands [data-icon] {
-  color: var(--muted);
+  color: var(--soft);
+}
+.brands .ph {
+  width: 24px;
+  height: 24px;
 }
 header nav {
   gap: var(--s2);

@@ -1,4 +1,4 @@
-# Criti for AgentUX × Fireworks Nexus
+# Criti for AgentUX with Fireworks Nexus
 
 [Try the interactive library](https://yamparalarahul27.github.io/criti-nexus/) · [AgentUX](https://agentux.hirahul.xyz/)
 

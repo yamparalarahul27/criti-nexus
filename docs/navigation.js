@@ -1,5 +1,5 @@
-import { icon } from './icons.js?v=7143d85'
-import { screen } from './art.js?v=7143d85'
+import { icon } from './icons.js?v=nexus2'
+import { screen } from './art.js?v=nexus2'
 
 const $ = (selector) => document.querySelector(selector)
 const motion = matchMedia('(prefers-reduced-motion: no-preference)')
