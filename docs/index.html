@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Describe a screen you remember, narrow your results and build a moodboard with Criti. Try the AgentUX workflow on 12 fictional mobile screens."
+    />
+    <title>Criti for AgentUX × Fireworks Nexus</title>
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header>
+      <strong
+        ><svg viewBox="0 0 32 32" width="26" aria-hidden="true">
+          <rect x="1" y="1" width="30" height="30" rx="9" fill="currentColor" />
+          <path d="M7 23 14 9h4l7 14h-5l-4-9-4 9Zm8-1 1-3 2 3Z" fill="white" /></svg
+        >AgentUX</strong
+      >
+      <span class="partner">× &nbsp; Fireworks Nexus</span>
+      <nav>
+        <button id="explain">How it works</button>
+        <a href="https://github.com/yamparalarahul27/criti-nexus" target="_blank" rel="noopener"
+          >GitHub ↗</a
+        >
+      </nav>
+    </header>
+    <main>
+      <aside>
+        <div class="intro">
+          <svg viewBox="0 0 74 67" width="67" aria-hidden="true">
+            <path
+              d="M6 28C4 13 15 10 25 11 32-2 45 2 50 13 67 8 74 21 67 34 76 44 64 58 53 54 44 68 30 65 25 56 10 64 2 53 7 42-1 39 1 31 6 28Z"
+              fill="#5d3cd7"
+            />
+            <g fill="white">
+              <ellipse cx="31" cy="31" rx="9" ry="12" />
+              <ellipse cx="51" cy="29" rx="9" ry="12" />
+            </g>
+            <ellipse cx="35" cy="32" rx="4" ry="6" />
+            <ellipse cx="55" cy="30" rx="4" ry="6" />
+          </svg>
+          <div>
+            <h1>Ask Criti</h1>
+            <p id="mode">Local demo · Sample library</p>
+          </div>
+        </div>
+        <label id="liveOption" hidden><input type="checkbox" id="live" /> Use Nexus Auto</label>
+        <p id="answer" role="status">
+          Remember the screen but forgot the app? Describe it, then turn your matches into a
+          moodboard.
+        </p>
+        <form>
+          <label for="prompt" class="sr">Describe a screen or refine the results</label>
+          <textarea id="prompt" maxlength="240" rows="3" required placeholder="Describe a screen…">
+Find wallet onboarding screens</textarea>
+          <div class="formbar">
+            <span id="hint">Press Enter to search</span
+            ><button id="send" class="primary">Search</button>
+          </div>
+        </form>
+        <div id="suggestions"></div>
+        <details id="trace">
+          <summary>See the search plan</summary>
+          <p id="route"></p>
+          <pre></pre>
+        </details>
+        <div id="stored"></div>
+      </aside>
+      <section id="workspace" aria-labelledby="title">
+        <div class="top">
+          <div>
+            <h2 id="title">Sample library</h2>
+            <span id="count">12 screens</span>
+          </div>
+          <button id="reset">Start over</button>
+        </div>
+        <div id="actions" hidden>
+          <button id="back">Cancel</button><button id="save" class="primary">Create board</button>
+        </div>
+        <div id="grid"></div>
+      </section>
+    </main>
+    <dialog id="info">
+      <button class="close" aria-label="Close">×</button>
+      <h2>How Criti finds a screen</h2>
+      <p>
+        Try “Find wallet onboarding screens” and then “Put the first four on a moodboard.” Select a
+        screen to inspect it, or change the selection before you save.
+      </p>
+      <h3>On this page</h3>
+      <p>
+        A small, rule-based search runs on 12 original sample screens. It understands keywords,
+        simple positions and follow-ups. Your last saved board stays in this browser. You can
+        inspect the plan after each request.
+      </p>
+      <h3>With Fireworks Nexus</h3>
+      <p>
+        Run the local adapter with your own Nexus key and turn on Nexus Auto. The server sends your
+        request and sample metadata to Fireworks. Criti checks the returned plan and runs it
+        locally. Direct requests like “Show my latest three images” stay local.
+      </p>
+      <a
+        href="https://github.com/yamparalarahul27/criti-nexus#run-with-nexus"
+        target="_blank"
+        rel="noopener"
+        >Run with Nexus ↗</a
+      >
+    </dialog>
+    <dialog id="preview">
+      <button class="close" aria-label="Close">×</button>
+      <figure></figure>
+    </dialog>
+  </body>
+</html>
