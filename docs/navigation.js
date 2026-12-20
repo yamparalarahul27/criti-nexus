@@ -1,5 +1,5 @@
-import { icon } from './icons.js'
-import { screen } from './art.js'
+import { icon } from './icons.js?v=7143d85'
+import { screen } from './art.js?v=7143d85'
 
 const $ = (selector) => document.querySelector(selector)
 const motion = matchMedia('(prefers-reduced-motion: no-preference)')
@@ -115,7 +115,7 @@ $('#explain').onclick = async () => {
   $('#info').showModal()
   if ($('#steps').childElementCount) return
   try {
-    flowDiagram(await (await fetch('./flows.json')).json())
+    flowDiagram(await (await fetch('./flows.json?v=7143d85')).json())
   } catch {
     $('#flow').textContent = 'The workflow guide could not load. Open GitHub for the full steps.'
   }

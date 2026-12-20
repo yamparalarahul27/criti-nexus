@@ -97,7 +97,7 @@ test('the local server exposes the complete demo and guide with or without a key
   const { readdir } = await import('node:fs/promises')
   for (const file of await readdir(new URL('./docs/', import.meta.url))) {
     if (file.startsWith('.')) continue
-    const response = await fetch(base + '/' + file)
+    const response = await fetch(base + '/' + file + '?v=test')
     assert.ok(response.ok, file)
     if (file === 'flows.json')
       assert.ok((await response.json()).every((f) => f.steps.length && f.name && f.note))

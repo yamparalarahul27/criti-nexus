@@ -71,7 +71,8 @@ export function server(key, request) {
     if (req.headers.host !== authority) return end(403, '{}')
     if (req.method === 'GET') {
       if (req.url === '/mode') return end(200, JSON.stringify({ nexus: !!key }))
-      const file = req.url === '/' ? 'index.html' : req.url.slice(1)
+      const resource = req.url.split('?')[0]
+      const file = resource === '/' ? 'index.html' : resource.slice(1)
       if (!Object.hasOwn(types, file)) return end(404, '{}')
       return end(200, await readFile(new URL('./docs/' + file, import.meta.url)), types[file])
     }
