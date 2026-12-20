@@ -1,0 +1,5 @@
+{
+  "framework": null,
+  "outputDirectory": "public",
+  "functions": { "api/plan.js": { "maxDuration": 40 } }
+}

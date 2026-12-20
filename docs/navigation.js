@@ -115,7 +115,7 @@ $('#explain').onclick = async () => {
   $('#info').showModal()
   if ($('#steps').childElementCount) return
   try {
-    flowDiagram(await (await fetch('./flows.json?v=7143d85')).json())
+    flowDiagram(await (await fetch('./flows.json?v=nexus1')).json())
   } catch {
     $('#flow').textContent = 'The workflow guide could not load. Open GitHub for the full steps.'
   }

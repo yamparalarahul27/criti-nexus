@@ -1,8 +1,8 @@
-import { library, samplePlan, shortcut, run } from './engine.js?v=7143d85'
+import { library, samplePlan, shortcut, run, validate } from './engine.js?v=7143d85'
 import { screen } from './art.js?v=7143d85'
 
 import { icon } from './icons.js?v=7143d85'
-import { name, inspect, reveal, positions, moveCards } from './navigation.js?v=7143d85'
+import { name, inspect, reveal, positions, moveCards } from './navigation.js?v=nexus1'
 let view = 'library',
   matches = [],
   pending = null,
@@ -190,6 +190,7 @@ function suggest() {
 }
 function reset() {
   if (busy) return
+  showMode()
   previous = []
   matches = []
   pending = null
@@ -225,6 +226,79 @@ $('#save').onclick = () => {
   draw(saved, 'Saved moodboard')
   suggest()
 }
+const hosted =
+  location.origin === 'https://yamparalarahul27.github.io' &&
+  /^\/criti-nexus\/(index\.html)?$/.test(location.pathname)
+const endpoint = hosted ? 'https://criti-nexus-api.vercel.app/api/plan' : '/plan'
+const live = $('#live')
+const mode = $('#mode')
+let localMode = 'Local demo'
+function showMode() {
+  mode.textContent = live.checked ? 'Nexus Auto' : localMode
+}
+function endLiveDemo() {
+  live.checked = false
+  $('#liveOption').hidden = true
+  localMode = 'Local demo · Live session ended'
+  showMode()
+}
+
+async function searchPlan(text) {
+  const direct = shortcut(text)
+  if (direct) {
+    mode.textContent = 'Local shortcut'
+    return { plan: direct, route: 'Direct shortcut. No model call.' }
+  }
+  if (!live.checked) {
+    showMode()
+    return { plan: samplePlan(text), route: 'Local keyword rules. No model call.' }
+  }
+  answer.textContent = 'Waiting for Nexus Auto…'
+  mode.textContent = 'Nexus Auto'
+  $('#send').textContent = 'Planning…'
+  const start = performance.now()
+  let status
+  try {
+    const r = await fetch(endpoint, {
+      method: 'POST',
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+      redirect: 'error',
+      signal: AbortSignal.timeout(35000),
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text, previous: previous.map((i) => i.id) }),
+    })
+    status = r.status
+    if (!r.ok) throw Error('Planning failed')
+    const plan = validate(await r.json(), text)
+    const model = r.headers.get('X-Criti-Model')
+    const elapsed = ((performance.now() - start) / 1000).toFixed(1)
+    mode.textContent = 'Nexus Auto · ' + elapsed + ' s'
+    return {
+      plan,
+      route:
+        'Planned by Nexus Auto' +
+        (model ? ' using ' + model : '') +
+        '. Search ran in your browser.',
+    }
+  } catch {
+    if (!hosted)
+      throw Error('Nexus couldn’t plan this request. Try again or switch to local search.')
+    if (status === 410) endLiveDemo()
+    else mode.textContent = status === 429 ? 'Local · Rate limited' : 'Local · Nexus unavailable'
+    const reason =
+      status === 429
+        ? 'Live limit reached. Try again in a minute.'
+        : status === 410
+          ? 'The live session has ended.'
+          : 'Nexus couldn’t plan this request.'
+    try {
+      return { plan: samplePlan(text), route: reason + ' Used local keywords.' }
+    } catch {
+      throw Error(reason + ' Try a keyword like “wallet” for local search.')
+    }
+  }
+}
 async function ask(text) {
   if (!text || busy) return
   busy = true
@@ -232,31 +306,11 @@ async function ask(text) {
   for (const el of document.querySelectorAll('form, #actions, #suggestions, .tabs, #reset'))
     el.inert = true
   $('#live').disabled = true
-  const local = shortcut(text)
-  const useNexus = $('#live').checked && !local
   try {
-    let plan = local
-    if (useNexus) {
-      answer.textContent = 'Waiting for Nexus Auto…'
-      $('#send').textContent = 'Planning…'
-      const r = await fetch('/plan', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text, previous: previous.map((i) => i.id) }),
-      })
-      if (!r.ok)
-        throw Error(
-          'Nexus couldn’t return a valid plan. Check the connection or turn off Nexus Auto to use local search.',
-        )
-      plan = await r.json()
-    } else if (!plan) plan = samplePlan(text)
+    const { plan, route } = await searchPlan(text)
     const items = run(plan, text, previous)
     $('#trace').hidden = false
-    $('#route').textContent = useNexus
-      ? 'Nexus Auto planned this request. Search ran locally.'
-      : local
-        ? 'Direct shortcut. No model call.'
-        : 'Local keyword rules. No model call.'
+    $('#route').textContent = route
     $('pre').textContent = JSON.stringify(plan, null, 2)
     review = plan.board && items.length ? items : null
     pending = review
@@ -302,18 +356,36 @@ prompt.onkeydown = (e) => {
     $('form').requestSubmit()
   }
 }
-$('#live').onchange = () => {
-  reset()
-  $('#mode').textContent = $('#live').checked ? 'Nexus Auto' : 'Local demo'
-  if ($('#live').checked)
+live.onchange = () => {
+  showMode()
+  if (!hosted && live.checked)
     answer.textContent =
       'Requests and sample metadata go to Fireworks and can use your plan allowance. Keep personal information out of the prompt.'
 }
 reset()
-if (location.hostname === '127.0.0.1')
+if (hosted && Date.now() >= Date.parse('2026-12-22T00:00:00Z')) {
+  endLiveDemo()
+} else if (hosted) {
+  // The prompt is sent only when the visitor submits the form.
+  live.checked = true
+  $('#liveOption').hidden = false
+  showMode()
+  fetch(endpoint, {
+    credentials: 'omit',
+    referrerPolicy: 'no-referrer',
+    signal: AbortSignal.timeout(6000),
+  })
+    .then(async (r) => {
+      if (r.status === 410 || (r.ok && !(await r.json()).nexus)) endLiveDemo()
+      else if (r.ok && !busy && !hasSearched && live.checked) mode.textContent = 'Nexus Auto · Live'
+    })
+    .catch(() => {}) // A failed availability check must not block a real request.
+} else if (location.hostname === '127.0.0.1') {
+  live.checked = false
   fetch('/mode')
     .then((r) => r.json())
     .then((m) => {
       $('#liveOption').hidden = !m.nexus
     })
     .catch(() => {})
+}

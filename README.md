@@ -11,7 +11,13 @@ I remembered a wallet that offered email, Google and a wallet connection on one 
 3. Uncheck a screen, then press **Create board**. Refresh and reopen the saved board. Only the last board's sample IDs are stored in this browser.
 4. Try “Show my latest three images”. **See the search plan** identifies the local shortcut.
 
-The public page runs a small keyword and position parser in the browser. It supports these examples and simple variations. It makes no inference calls. The same interface can use real Nexus requests when run locally.
+**Try your own wording.** Ask “Which wallet lets me sign in without a password?” Open **See the search plan** for the validated instructions and, when available, the model that handled the request. During the live demo, the hosted adapter uses Nexus Auto by default. No sign-in, key or installation is required.
+
+The public demo has a shared budget of 100 model requests including tests and failed attempts, with up to six per IP address in any 60 seconds. Live access ends December 22, 2026 at 00:00 UTC or when the budget runs out. Turn off **Send queries to Fireworks** for local keyword matching. Criti labels local results if the service is unavailable or limited. Complex requests may need simpler wording in local mode.
+
+## What gets shared
+
+The browser sends your request (up to 240 characters) and previous result IDs to a [Vercel Function](api/plan.js). It sends your words, fictional screen metadata and previous result names to [Fireworks Nexus Auto](https://docs.fireworks.ai/nexus/auto). Keep personal information out of prompts. The application stores a count and recent keyed IP hashes with timestamps in a private [quota file](quota.js). It prunes entries outside the last minute on each reservation and sets a three-day file expiry. The counter contains no queries, raw IPs, board contents or images. Saved boards stay in the browser.
 
 ## Run with Nexus
 
@@ -26,14 +32,17 @@ FIREWORKS_NEXUS_API_KEY="$nexus_key" node server.js
 unset nexus_key
 ```
 
-Reload the local page and select **Use Nexus Auto**. Real requests use your Fireworks account allowance and may incur charges. Keep personal data out of the prompt. The server sends the prompt, fictional titles and tags, and ordered names from the last search to Fireworks. The key is used only by the loopback server. There is no browser key field or public proxy.
+Reload the local page and select **Send queries to Fireworks**. Real requests use your Fireworks account allowance and may incur charges. Keep personal data out of the prompt. The server sends the prompt, fictional titles and tags, and ordered names from the last search to Fireworks. Your local key stays on the loopback server. Running a copy locally never contacts the hosted adapter.
 
 ## What runs where
 
-- [Local adapter](server.js) calls Fireworks chat completions with model `auto` and a constrained JSON planning prompt. It accepts requests from its own local origin. If planning fails, the interface shows the error.
+- The [local server](server.js) and hosted function share a [planner](planner.js) with a fixed Fireworks endpoint, model `auto` and a constrained JSON prompt. It allows only sample vocabulary and validated controls in the response.
+- The hosted function keeps the key in a sensitive production variable. It reserves each request before inference using a conditional write to private Vercel Blob. Concurrent requests share the same budget. Missing storage or an expired session disables inference. The Pages origin check limits cross-site browser requests. Anyone can use the public demo within the quota.
 - [Search and validation](docs/engine.js) limits the plan to search, latest or refinement. A board flag can only request a preview. Invalid positions, unknown operations and unexpected fields are rejected.
 - [Interface](docs/app.js) keeps the previous set in order and displays the plan. Only a click saves the selection. [Sample artwork](docs/art.js) draws each screen from original vector shapes.
-- `npm test` runs the search and adapter checks with an injected test response. No real account or network request to Fireworks is needed.
+- Run `npm ci` and `npm test` for the search, adapter and quota checks. Tests use simulated provider responses and conditional writes. No live account is needed.
+
+For a separate deployment, use a dedicated Vercel project with the included `vercel.json`. Connect a private production Blob store and initialize `quota.json` exactly once with `{"total":0,"recent":[]}`, without overwriting an existing file. Set `FIREWORKS_NEXUS_API_KEY` as a sensitive production variable. Use your own Pages origin, project path, API URL and the same UTC deadline in the browser and function. Deploy only `api/plan.js`, `public/`, `docs/engine.js`, `planner.js`, `quota.js`, `vercel.json` and the two npm manifests. Never place credentials under `docs/` or `public/`.
 
 For example, Criti can turn the two requests into these plans.
 

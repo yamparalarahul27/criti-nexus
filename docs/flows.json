@@ -1,12 +1,12 @@
 [
   {
     "name": "Search",
-    "steps": ["Request", "Local rules", "Library"],
-    "note": "Try “Find wallet onboarding screens.” The demo turns the words into keywords, then scans sample titles and tags in your browser."
+    "steps": ["Request", "Search plan", "Library"],
+    "note": "Try “Find wallet onboarding screens.” Nexus Auto or local rules turn your request into a search plan. Criti then checks titles and tags in your browser."
   },
   {
     "name": "Nexus Auto",
-    "steps": ["Local server", "Nexus Auto", "Validator", "Library"],
+    "steps": ["Server", "Nexus Auto", "Validator", "Library"],
     "note": "With live mode enabled, the adapter sends your request, sample metadata and ordered result names to Fireworks. Criti checks the JSON plan and searches locally. The API key stays on the server."
   },
   {

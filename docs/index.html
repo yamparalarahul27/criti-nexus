@@ -9,9 +9,9 @@
     />
     <title>Criti for AgentUX × Fireworks Nexus</title>
     <link rel="icon" href="./icon.svg?v=7143d85" type="image/svg+xml" />
-    <link rel="stylesheet" href="./style.css?v=7143d85" />
+    <link rel="stylesheet" href="./style.css?v=nexus1" />
     <link rel="stylesheet" href="./responsive.css?v=7143d85" />
-    <script type="module" src="./app.js?v=7143d85"></script>
+    <script type="module" src="./app.js?v=nexus1"></script>
   </head>
   <body>
     <header>
@@ -54,7 +54,9 @@
             <p id="mode">Local demo</p>
           </div>
         </div>
-        <label id="liveOption" hidden><input type="checkbox" id="live" /> Use Nexus Auto</label>
+        <label id="liveOption" hidden
+          ><input type="checkbox" id="live" /> Send queries to Fireworks</label
+        >
         <p id="answer" role="status">
           Remember the screen but forgot the app? Describe it, then turn your matches into a
           moodboard.
@@ -119,20 +121,21 @@ Find wallet onboarding screens</textarea>
       <button class="close" aria-label="Close"><span data-icon="x"></span></button>
       <h2 id="how">How Criti works</h2>
       <p>
-        The public demo searches twelve fictional screens using local rules. Choose a step to see
-        where it runs and what gets shared.
+        Criti searches twelve fictional screens. Choose a step to see where it runs and what gets
+        shared.
       </p>
       <div id="steps" aria-label="Explore a workflow"></div>
       <div id="flow" aria-live="polite"></div>
       <p>
-        For live inference, run the local server with your own key and turn on Nexus Auto. Requests
-        can use your Fireworks plan allowance.
+        During the buildathon, Nexus Auto plans searches through Vercel. Keep private details out of
+        queries. Turn off Fireworks for local matching. If the live limit is reached or Nexus is
+        unavailable, Criti labels the result as local.
       </p>
       <a
         href="https://github.com/yamparalarahul27/criti-nexus#run-with-nexus"
         target="_blank"
         rel="noopener"
-        >Run with Nexus <span data-icon="arrow-up-right"></span
+        >Run locally with Nexus <span data-icon="arrow-up-right"></span
       ></a>
     </dialog>
     <dialog id="preview" aria-label="Screen preview">
