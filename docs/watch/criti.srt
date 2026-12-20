@@ -1,0 +1,275 @@
+1
+00:00:00,160 --> 00:00:01,390
+Hi, I’m Rahul.
+
+2
+00:00:01,430 --> 00:00:05,010
+I’m a product designer, and I save a lot of screenshots.
+
+3
+00:00:05,120 --> 00:00:07,430
+The funny thing is, I can remember
+
+4
+00:00:07,470 --> 00:00:09,380
+exactly what a screen looked like.
+
+5
+00:00:09,420 --> 00:00:11,200
+But when I actually need it,
+
+6
+00:00:11,240 --> 00:00:14,060
+I can’t remember which app it came from.
+
+7
+00:00:14,100 --> 00:00:17,100
+Say I’m designing a sign-up flow for a wallet.
+
+8
+00:00:17,140 --> 00:00:19,030
+I remember seeing this one screen
+
+9
+00:00:19,070 --> 00:00:20,650
+that gave me three choices.
+
+10
+00:00:20,690 --> 00:00:22,640
+I could use my email,
+
+11
+00:00:22,680 --> 00:00:25,370
+sign in with Google, or connect a wallet.
+
+12
+00:00:25,410 --> 00:00:27,590
+Where did I save that?
+
+13
+00:00:27,630 --> 00:00:30,870
+That’s why I built Criti into AgentUX.
+
+14
+00:00:30,910 --> 00:00:33,520
+I already had a place to collect references
+
+15
+00:00:33,560 --> 00:00:35,510
+and put them on a canvas.
+
+16
+00:00:35,550 --> 00:00:37,980
+What I wanted was a way to find them
+
+17
+00:00:38,020 --> 00:00:40,700
+using the bits I could still remember.
+
+18
+00:00:40,740 --> 00:00:42,190
+You can try this yourself.
+
+19
+00:00:42,230 --> 00:00:45,410
+I have put twelve sample screens in the public demo
+
+20
+00:00:45,450 --> 00:00:46,850
+so you can follow along
+
+21
+00:00:46,890 --> 00:00:49,430
+without access to my personal library.
+
+22
+00:00:49,470 --> 00:00:52,050
+Find wallet onboarding screens.
+
+23
+00:00:52,090 --> 00:00:53,520
+There it is. Orbit.
+
+24
+00:00:53,560 --> 00:00:56,250
+Email, Google, and connect a wallet.
+
+25
+00:00:56,290 --> 00:00:59,360
+I didn’t know the name when I started looking.
+
+26
+00:00:59,400 --> 00:01:02,780
+Now, what I’m interested in as a designer
+
+27
+00:01:02,820 --> 00:01:04,000
+is whether I should give people
+
+28
+00:01:04,040 --> 00:01:06,230
+all three options up front
+
+29
+00:01:06,270 --> 00:01:07,880
+or start with just one.
+
+30
+00:01:07,920 --> 00:01:10,490
+So I want to compare a few different options.
+
+31
+00:01:10,530 --> 00:01:12,910
+While building Criti, I connected Codex
+
+32
+00:01:12,950 --> 00:01:14,410
+to Fireworks Nexus
+
+33
+00:01:14,450 --> 00:01:16,900
+and chose the open-weight model option.
+
+34
+00:01:16,940 --> 00:01:19,630
+One design decision I made was to separate
+
+35
+00:01:19,670 --> 00:01:20,840
+understanding the request
+
+36
+00:01:20,880 --> 00:01:22,950
+from actually changing the board.
+
+37
+00:01:22,990 --> 00:01:25,290
+You can see how that works right now.
+
+38
+00:01:25,330 --> 00:01:27,910
+Nexus Auto turned my sentence
+
+39
+00:01:27,950 --> 00:01:29,770
+into a small search plan.
+
+40
+00:01:29,810 --> 00:01:31,180
+Criti checks that plan
+
+41
+00:01:31,220 --> 00:01:34,080
+and searches the sample library in the browser.
+
+42
+00:01:34,120 --> 00:01:36,010
+The references you see are the screens
+
+43
+00:01:36,050 --> 00:01:37,910
+that were already in the library.
+
+44
+00:01:37,950 --> 00:01:40,030
+The part that took a little more thought
+
+45
+00:01:40,070 --> 00:01:43,650
+was what happens when I ask a second question.
+
+46
+00:01:43,720 --> 00:01:46,040
+Put the first four on a moodboard.
+
+47
+00:01:46,080 --> 00:01:48,390
+Notice, I didn’t say wallet again,
+
+48
+00:01:48,430 --> 00:01:51,170
+and I didn’t have to name any of the apps.
+
+49
+00:01:51,210 --> 00:01:54,480
+Criti remembers the order of the results I just saw.
+
+50
+00:01:54,520 --> 00:01:57,040
+So it knows which four I mean.
+
+51
+00:01:57,080 --> 00:01:59,510
+I’m going to leave out the PIN screen.
+
+52
+00:01:59,550 --> 00:02:01,520
+That’s a later step in the flow.
+
+53
+00:02:01,560 --> 00:02:04,310
+I will keep these three and create the board.
+
+54
+00:02:04,350 --> 00:02:07,650
+Now I can compare three choices side by side.
+
+55
+00:02:07,690 --> 00:02:10,610
+Orbit gives me a few ways in.
+
+56
+00:02:10,650 --> 00:02:12,880
+Dew starts with email.
+
+57
+00:02:12,920 --> 00:02:15,190
+Folio goes straight into the passkey.
+
+58
+00:02:15,230 --> 00:02:17,840
+My favorite feature about Fireworks Nexus
+
+59
+00:02:17,880 --> 00:02:20,370
+is automatic model selection.
+
+60
+00:02:20,410 --> 00:02:23,100
+In one test, DeepSeek handled the search
+
+61
+00:02:23,140 --> 00:02:25,430
+and GLM handled the follow-up.
+
+62
+00:02:25,470 --> 00:02:27,280
+I didn’t have to switch models,
+
+63
+00:02:27,320 --> 00:02:28,890
+and I could keep working
+
+64
+00:02:28,930 --> 00:02:30,690
+with the same set of results.
+
+65
+00:02:30,730 --> 00:02:32,930
+I started with a screen I couldn’t name.
+
+66
+00:02:32,970 --> 00:02:35,330
+Now I’ve got three approaches to compare
+
+67
+00:02:35,370 --> 00:02:37,280
+for the flow I’m designing.
+
+68
+00:02:37,320 --> 00:02:38,540
+That’s Criti.
+
+69
+00:02:38,580 --> 00:02:41,060
+Powered by Fireworks Nexus.

@@ -97,6 +97,12 @@ test('the local server exposes the complete demo and guide with or without a key
   const { readdir } = await import('node:fs/promises')
   for (const file of await readdir(new URL('./docs/', import.meta.url))) {
     if (file.startsWith('.')) continue
+    if (file === 'watch') {
+      // The standalone GitHub Pages player is outside the local adapter's allowlist.
+      for (const name of ['index.html', 'criti.mp4'])
+        assert.equal((await fetch(base + '/watch/' + name)).status, 404)
+      continue
+    }
     const response = await fetch(base + '/' + file + '?v=test')
     assert.ok(response.ok, file)
     if (file === 'flows.json')

@@ -1,8 +1,12 @@
 # Criti for AgentUX with Fireworks Nexus
 
-[Try the interactive library](https://yamparalarahul27.github.io/criti-nexus/) · [AgentUX](https://agentux.hirahul.xyz/)
+[Watch the 2:43 demo](https://yamparalarahul27.github.io/criti-nexus/watch/) · [Try the interactive library](https://yamparalarahul27.github.io/criti-nexus/) · [AgentUX](https://agentux.hirahul.xyz/)
 
 I remembered a wallet that offered email, Google and a wallet connection on one sign-up screen. I couldn't remember its name. Criti lets a designer start with that memory and end with references to compare.
+
+[![Watch the Criti walkthrough with Yamparala Rahul, 2 minutes 43 seconds](docs/watch/cover.jpg)](https://yamparalarahul27.github.io/criti-nexus/watch/)
+
+I narrated this walkthrough using captures of the public demo. Watch Nexus Auto plan a search, then follow the same results into a board. The closing comparison shows an earlier run with two different models. You can watch with captions even after the live search window closes.
 
 ## Try it in a minute
 
