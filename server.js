@@ -5,9 +5,15 @@ import { validate, library } from './docs/engine.js'
 
 const host = '127.0.0.1'
 const types = {
+  'rahul.webp': 'image/webp',
+  'icons.js': 'text/javascript',
+  'flows.json': 'application/json',
+  'navigation.js': 'text/javascript',
+  'motion.css': 'text/css',
   'icon.svg': 'image/svg+xml',
   'index.html': 'text/html',
   'style.css': 'text/css',
+  'responsive.css': 'text/css',
   'app.js': 'text/javascript',
   'art.js': 'text/javascript',
   'engine.js': 'text/javascript',

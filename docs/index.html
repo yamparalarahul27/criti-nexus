@@ -10,31 +10,37 @@
     <title>Criti for AgentUX × Fireworks Nexus</title>
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./responsive.css" />
     <script type="module" src="./app.js"></script>
   </head>
   <body>
     <header>
-      <strong
-        ><svg viewBox="0 0 32 32" width="26" aria-hidden="true">
-          <rect x="1" y="1" width="30" height="30" rx="9" fill="currentColor" />
-          <path d="M7 23 14 9h4l7 14h-5l-4-9-4 9Zm8-1 1-3 2 3Z" fill="white" /></svg
-        >AgentUX</strong
-      >
-      <span class="partner">× &nbsp; Fireworks Nexus</span>
-      <nav>
-        <button id="explain">How it works</button>
-        <a href="https://github.com/yamparalarahul27/criti-nexus" target="_blank" rel="noopener"
-          >GitHub ↗</a
+      <div class="brands">
+        <a href="https://agentux.hirahul.xyz/" target="_blank" rel="noopener"
+          ><img src="./icon.svg" width="36" height="36" alt="" />AgentUX</a
+        >
+        <span data-icon="x"></span><span>Fireworks Nexus</span>
+      </div>
+      <nav aria-label="About the demo">
+        <button id="explain" aria-label="How it works">
+          <span data-icon="question"></span><span class="nav-text">How it works</span>
+        </button>
+        <a
+          href="https://github.com/yamparalarahul27/criti-nexus"
+          aria-label="GitHub repository"
+          target="_blank"
+          rel="noopener"
+          ><span data-icon="github-logo"></span><span class="nav-text">GitHub</span></a
         >
       </nav>
     </header>
     <main>
       <aside>
         <div class="intro">
-          <svg viewBox="0 0 74 67" width="67" aria-hidden="true">
+          <svg viewBox="0 0 74 67" width="60" aria-hidden="true">
             <path
               d="M6 28C4 13 15 10 25 11 32-2 45 2 50 13 67 8 74 21 67 34 76 44 64 58 53 54 44 68 30 65 25 56 10 64 2 53 7 42-1 39 1 31 6 28Z"
-              fill="#5d3cd7"
+              fill="#ee8cc0"
             />
             <g fill="white">
               <ellipse cx="31" cy="31" rx="9" ry="12" />
@@ -45,7 +51,7 @@
           </svg>
           <div>
             <h1>Ask Criti</h1>
-            <p id="mode">Local demo · Sample library</p>
+            <p id="mode">Local demo</p>
           </div>
         </div>
         <label id="liveOption" hidden><input type="checkbox" id="live" /> Use Nexus Auto</label>
@@ -62,57 +68,81 @@ Find wallet onboarding screens</textarea>
             ><button id="send" class="primary">Search</button>
           </div>
         </form>
+
         <div id="suggestions"></div>
-        <details id="trace">
-          <summary>See the search plan</summary>
-          <p id="route"></p>
-          <pre></pre>
-        </details>
-        <div id="stored"></div>
+        <div id="trace" hidden>
+          <button aria-expanded="false" aria-controls="plan" id="togglePlan">
+            <span data-icon="brackets-curly"></span>See the search plan<span
+              data-icon="caret-down"
+            ></span>
+          </button>
+          <div id="plan" inert>
+            <div>
+              <p id="route"></p>
+              <pre></pre>
+            </div>
+          </div>
+        </div>
+        <a class="credit" href="https://hirahul.xyz/" target="_blank" rel="noopener">
+          <img src="./rahul.webp" alt="" width="40" height="40" />
+          <span>Built by <strong>Yamparala Rahul</strong></span
+          ><span data-icon="arrow-up-right"></span>
+        </a>
       </aside>
       <section id="workspace" aria-labelledby="title">
         <div class="top">
-          <div>
+          <nav class="tabs" data-view="library" aria-label="Workspace">
+            <button id="library" aria-current="page">
+              <span data-icon="squares-four"></span>Library
+            </button>
+            <button id="results"><span data-icon="magnifying-glass"></span>Results</button>
+            <button id="board"><span data-icon="stack"></span>Board</button>
+          </nav>
+          <button id="reset" aria-label="Start over" title="Start over">
+            <span data-icon="arrow-counter-clockwise"></span
+            ><span class="nav-text">Start over</span>
+          </button>
+        </div>
+        <div class="heading">
+          <div class="titleline">
             <h2 id="title">Sample library</h2>
             <span id="count">12 screens</span>
           </div>
-          <button id="reset">Start over</button>
-        </div>
-        <div id="actions" hidden>
-          <button id="back">Cancel</button><button id="save" class="primary">Create board</button>
+          <div id="actions" hidden>
+            <button id="back">Cancel</button><button id="save" class="primary">Create board</button>
+          </div>
         </div>
         <div id="grid"></div>
       </section>
     </main>
-    <dialog id="info">
-      <button class="close" aria-label="Close">×</button>
-      <h2>How Criti finds a screen</h2>
+    <dialog id="info" aria-labelledby="how">
+      <button class="close" aria-label="Close"><span data-icon="x"></span></button>
+      <h2 id="how">How Criti works</h2>
       <p>
-        Try “Find wallet onboarding screens” and then “Put the first four on a moodboard.” Select a
-        screen to inspect it, or change the selection before you save.
+        The public demo searches twelve fictional screens using local rules. Choose a step to see
+        where it runs and what gets shared.
       </p>
-      <h3>On this page</h3>
+      <div id="steps" aria-label="Explore a workflow"></div>
+      <div id="flow" aria-live="polite"></div>
       <p>
-        A small, rule-based search runs on 12 original sample screens. It understands keywords,
-        simple positions and follow-ups. Your last saved board stays in this browser. You can
-        inspect the plan after each request.
-      </p>
-      <h3>With Fireworks Nexus</h3>
-      <p>
-        Run the local adapter with your own Nexus key and turn on Nexus Auto. The server sends your
-        request and sample metadata to Fireworks. Criti checks the returned plan and runs it
-        locally. Direct requests like “Show my latest three images” stay local.
+        For live inference, run the local server with your own key and turn on Nexus Auto. Requests
+        can use your Fireworks plan allowance.
       </p>
       <a
         href="https://github.com/yamparalarahul27/criti-nexus#run-with-nexus"
         target="_blank"
         rel="noopener"
-        >Run with Nexus ↗</a
-      >
+        >Run with Nexus <span data-icon="arrow-up-right"></span
+      ></a>
     </dialog>
-    <dialog id="preview">
-      <button class="close" aria-label="Close">×</button>
+    <dialog id="preview" aria-label="Screen preview">
+      <button class="close" aria-label="Close"><span data-icon="x"></span></button>
       <figure></figure>
+      <div class="pager">
+        <button id="prev" aria-label="Previous screen"><span data-icon="caret-left"></span></button>
+        <span id="position" aria-live="polite"></span>
+        <button id="next" aria-label="Next screen"><span data-icon="caret-right"></span></button>
+      </div>
     </dialog>
   </body>
 </html>

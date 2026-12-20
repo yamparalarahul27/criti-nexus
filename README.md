@@ -51,3 +51,7 @@ I built the Nexus integration and conversational search-to-board workflow during
 This repository contains a separate, runnable JavaScript implementation of the interaction with a fictional catalogue. It omits the desktop app's private source, original media, native index and account data. The sample has no access to your Mac library. In live mode, model output can vary. The same local validator and confirmation step apply in both modes.
 
 Built by Yamparala Rahul.
+
+The **Library**, **Results** and **Board** controls preserve the last search while you review a selection. Use the left and right arrow keys to compare screens in the preview and Escape to close it. **How it works** explains the data passed at each step from [the workflow guide](docs/flows.json).
+
+The AgentUX mark and creator portrait come from [AgentUX](https://agentux.hirahul.xyz/) and [my portfolio](https://hirahul.xyz/). The UI follows [my motion and spacing guidelines](https://hirahul.xyz/md). [Phosphor Regular](https://phosphoricons.com/) SVGs are included under the [MIT license](PHOSPHOR-LICENSE.txt).

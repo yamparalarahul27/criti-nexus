@@ -87,3 +87,19 @@ test('loopback rejects cross-site POST and never serves private files', async (t
   assert.deepEqual(await (await post(base)).json(), { tool: 'search', query: 'wallet' })
   assert.equal(calls, 1)
 })
+test('the local server exposes the complete demo and guide with or without a key', async (t) => {
+  const s = server()
+  s.listen(0, '127.0.0.1')
+  await once(s, 'listening')
+  t.after(() => s.close())
+  const base = 'http://127.0.0.1:' + s.address().port
+  assert.deepEqual(await (await fetch(base + '/mode')).json(), { nexus: false })
+  const { readdir } = await import('node:fs/promises')
+  for (const file of await readdir(new URL('./docs/', import.meta.url))) {
+    if (file.startsWith('.')) continue
+    const response = await fetch(base + '/' + file)
+    assert.ok(response.ok, file)
+    if (file === 'flows.json')
+      assert.ok((await response.json()).every((f) => f.steps.length && f.name && f.note))
+  }
+})

@@ -1,3 +1,4 @@
+import { icon } from './icons.js'
 // Small vector screens drawn specifically for this catalogue. No user content enters the markup.
 const repeat = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('')
 const rect = (x, y, w, h, r, c) =>
@@ -16,7 +17,7 @@ const screens = [
     '#17122e',
     white,
     () =>
-      mid(40, 11, '◉  Orbit') +
+      mid(40, 11, 'Orbit') +
       repeat(
         17,
         (i) =>
@@ -117,7 +118,9 @@ const screens = [
       rect(16, 287, 168, 2, 1, '#795b4a') +
       rect(16, 287, 70, 2, 1, white) +
       dot(86, 288, 3, white) +
-      mid(330, 18, '‹‹       Ⅱ       ››'),
+      icon('skip-back', 15, 52, 316) +
+      icon('pause', 22, 89, 312) +
+      icon('skip-forward', 15, 133, 316),
   ],
   [
     '#fff',
@@ -127,12 +130,13 @@ const screens = [
       mid(86, 18, 'Set a PIN') +
       mid(107, 8, 'Secure this wallet on your device.', undefined, 400) +
       repeat(4, (i) => dot(64 + i * 24, 143, 6, i < 2 ? '#1954e9' : '#dfe5f5')) +
+      icon('backspace', 16, 147, 314) +
       repeat(12, (i) =>
         t(
           45 + (i % 3) * 55,
           203 + Math.floor(i / 3) * 41,
           15,
-          [1, 2, 3, 4, 5, 6, 7, 8, 9, '', 0, '⌫'][i],
+          [1, 2, 3, 4, 5, 6, 7, 8, 9, '', 0, ''][i],
           black,
           500,
           'middle',
@@ -211,7 +215,8 @@ const screens = [
       mid(48, 10, 'Lune') +
       dot(95, 133, 55, '#ffd9a1') +
       dot(118, 115, 48, '#142239') +
-      mid(141, 13, '✦        ✧') +
+      icon('sparkle', 15, 84, 135) +
+      icon('sparkle', 10, 119, 108) +
       mid(230, 11, 'Sleep timer') +
       mid(270, 31, '30:00') +
       pill(319, 'Start timer', '#bcd9fa', black),

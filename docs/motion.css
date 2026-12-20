@@ -1,0 +1,88 @@
+:root {
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.17, 1, 0.32, 1);
+  --ease-spring: cubic-bezier(0.35, 1.55, 0.65, 1);
+  --ease-in-out: cubic-bezier(0.66, 0, 0.34, 1);
+  --ease-in: cubic-bezier(0.32, 0, 0.67, 0);
+  --fast: 140ms;
+  --move: 240ms;
+}
+@media (hover: hover) and (pointer: fine) {
+  button:not(:disabled, .shot, .primary, .choose):hover,
+  header nav a:hover {
+    background-color: #ffffff0d;
+    color: var(--ink);
+  }
+  .primary:not(:disabled):hover {
+    background-color: #ffdaee;
+  }
+  .credit:hover strong,
+  .brands a:hover {
+    color: var(--accent);
+  }
+  .shot:hover {
+    outline-color: var(--accent);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  a,
+  button,
+  .credit strong {
+    transition:
+      transform var(--fast) var(--ease-smooth),
+      background-color var(--fast) var(--ease-smooth),
+      color var(--fast) var(--ease-smooth),
+      outline-color var(--fast) var(--ease-smooth),
+      opacity var(--fast) var(--ease-smooth);
+  }
+  .tabs:before,
+  [data-icon='caret-down'] {
+    transition: transform var(--move) var(--ease-smooth);
+  }
+  #plan {
+    transition:
+      grid-template-rows var(--move) var(--ease-smooth),
+      opacity var(--fast) var(--ease-smooth);
+  }
+  .choose svg,
+  .credit [data-icon] {
+    transition:
+      transform var(--move) var(--ease-spring),
+      opacity var(--fast) var(--ease-smooth);
+  }
+  .choose[aria-pressed='false'] svg {
+    transform: scale(0.7);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .shot:hover {
+      transform: translateY(-4px);
+    }
+    .credit:hover [data-icon] {
+      transform: translate(2px, -2px);
+    }
+  }
+  button:not(:disabled):active,
+  a:active,
+  .shot:hover:active {
+    transform: scale(0.98);
+  }
+  dialog[open] {
+    animation: enter 220ms var(--ease-out);
+  }
+  dialog[open].closing {
+    animation: leave var(--fast) var(--ease-in) both;
+  }
+  @keyframes enter {
+    from {
+      opacity: 0;
+      filter: blur(2px);
+      transform: translateY(8px) scale(0.98);
+    }
+  }
+  @keyframes leave {
+    to {
+      opacity: 0;
+      transform: translateY(4px) scale(0.99);
+    }
+  }
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "name": "Search",
+    "steps": ["Request", "Local rules", "Library"],
+    "note": "Try “Find wallet onboarding screens.” The demo turns the words into keywords, then scans sample titles and tags in your browser."
+  },
+  {
+    "name": "Nexus Auto",
+    "steps": ["Local server", "Nexus Auto", "Validator", "Library"],
+    "note": "With live mode enabled, the adapter sends your request, sample metadata and ordered result names to Fireworks. Criti checks the JSON plan and searches locally. The API key stays on the server."
+  },
+  {
+    "name": "Follow up",
+    "steps": ["Six matches", "First four", "Review"],
+    "note": "Ask “Put the first four on a moodboard.” Criti uses positions in the previous results. It prepares a preview and waits for your approval."
+  },
+  {
+    "name": "Latest",
+    "steps": ["Shortcut", "Library", "Results"],
+    "note": "“Show my latest three images” reads the newest items directly. This shortcut skips Fireworks even when live mode is on."
+  },
+  {
+    "name": "Inspect",
+    "steps": ["Screen", "Preview", "Next or previous"],
+    "note": "Open a screen and use the arrow keys to compare designs. Escape returns you to the same selection."
+  },
+  {
+    "name": "Save",
+    "steps": ["Selection", "Create board", "Browser"],
+    "note": "Leave out any screens you don’t need. Creating a board saves only its sample IDs in this browser. Saving another board replaces the previous one."
+  },
+  {
+    "name": "Navigate",
+    "steps": ["Library", "Results", "Board"],
+    "note": "Switch between the full catalogue, your last matches and your board. Start over clears the search and any unconfirmed selection. Your saved board stays available."
+  }
+]
