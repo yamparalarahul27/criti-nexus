@@ -1,8 +1,8 @@
 import { library, samplePlan, shortcut, run, validate } from './engine.js?v=7143d85'
-import { screen } from './art.js?v=nexus2'
+import { screen } from './art.js?v=fill1'
 
-import { icon } from './icons.js?v=nexus2'
-import { name, inspect, reveal, positions, moveCards } from './navigation.js?v=nexus2'
+import { icon } from './icons.js?v=fill1'
+import { name, inspect, reveal, positions, moveCards } from './navigation.js?v=fill1'
 let view = 'library',
   matches = [],
   pending = null,

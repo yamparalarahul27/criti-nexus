@@ -63,4 +63,4 @@ Built by Yamparala Rahul.
 
 The **Library**, **Results** and **Board** controls preserve the last search while you review a selection. Use the left and right arrow keys to compare screens in the preview and Escape to close it. **How it works** explains the data passed at each step from [the workflow guide](docs/flows.json).
 
-The AgentUX mark and creator portrait come from [AgentUX](https://agentux.hirahul.xyz/) and [my portfolio](https://hirahul.xyz/). The UI follows [my motion and spacing guidelines](https://hirahul.xyz/md). [Phosphor Regular](https://phosphoricons.com/) SVGs are included under the [MIT license](PHOSPHOR-LICENSE.txt).
+The AgentUX mark and creator portrait come from [AgentUX](https://agentux.hirahul.xyz/) and [my portfolio](https://hirahul.xyz/). The UI follows [my motion and spacing guidelines](https://hirahul.xyz/md). [Phosphor Fill and Regular](https://phosphoricons.com/) SVGs are included under the [MIT license](PHOSPHOR-LICENSE.txt).
